@@ -1,0 +1,7 @@
+{
+  "name": "nanonext",
+  "version": "0.0.0",
+  "type": "module",
+  "license": "MIT",
+  "packageManager": "pnpm@12.23.0"
+}
