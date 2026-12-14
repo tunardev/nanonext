@@ -5,6 +5,7 @@
   "license": "MIT",
   "packageManager": "pnpm@12.23.0",
   "scripts": {
+    "test": "vitest run",
     "lint": "biome lint .",
     "lint:fix": "biome lint --write .",
     "format": "biome format .",
@@ -15,6 +16,8 @@
     "check:strict": "biome ci --error-on-warnings ."
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11"
+    "@biomejs/biome": "2.6.11",
+    "@types/node": "26.6.12",
+    "vitest": "5.1.2"
   }
 }
