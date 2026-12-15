@@ -1,4 +1,4 @@
-import { execFile, spawn } from "node:child_process"
+import { execFile } from "node:child_process"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -6,7 +6,7 @@ import { promisify } from "node:util"
 
 import { afterAll, beforeAll, describe, expect, test } from "vitest"
 
-import { fetchText, fixtureRoot, openPage } from "./helpers.ts"
+import { fetchText, fixtureRoot, openPage, startCli } from "./helpers.ts"
 
 const execFileAsync = promisify(execFile)
 const cliPath = fileURLToPath(new URL("../src/cli.ts", import.meta.url))
@@ -30,25 +30,10 @@ async function runCli(args: string[]) {
   }
 }
 
-function startBuiltApp(): Promise<{ url: string; stop: () => void }> {
-  const cliProcess = spawn("node", [cliPath, "start", "--port", "0"], {
-    cwd: fixtureRoot,
-  })
-  return new Promise((resolve, reject) => {
-    cliProcess.stdout.on("data", (chunk: Buffer) => {
-      const url = /http:\/\/\S+/.exec(chunk.toString())?.[0]
-      if (url) resolve({ url, stop: () => cliProcess.kill() })
-    })
-    cliProcess.on("exit", (code) =>
-      reject(new Error(`nanonext start exited ${code}`)),
-    )
-  })
-}
-
 beforeAll(async () => {
   const buildResult = await runCli(["build"])
   expect(buildResult.code, buildResult.stderr).toBe(0)
-  const builtApp = await startBuiltApp()
+  const builtApp = await startCli(cliPath, "start", fixtureRoot)
   appUrl = builtApp.url
   stopApp = builtApp.stop
 }, 180_000)

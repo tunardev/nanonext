@@ -60,9 +60,9 @@ export function nanonext(): Plugin[] {
   return [
     ...rsc({
       entries: {
-        rsc: resolveEntryPath("./rsc/entry.tsx"),
-        ssr: resolveEntryPath("./ssr/entry.tsx"),
-        client: resolveEntryPath("./browser/entry.tsx"),
+        rsc: resolveEntryPath("../src/rsc/entry.tsx"),
+        ssr: resolveEntryPath("../src/ssr/entry.tsx"),
+        client: resolveEntryPath("../src/browser/entry.tsx"),
       },
     }),
     ...react(),

@@ -20,6 +20,11 @@
   "engines": {
     "node": ">=24.2"
   },
+  "files": [
+    "dist",
+    "!dist/components/*.js",
+    "src"
+  ],
   "bin": {
     "nanonext": "./src/cli.ts"
   },
@@ -27,7 +32,21 @@
     "./link": "./src/components/link.tsx",
     "./vite": "./src/plugin.ts"
   },
+  "publishConfig": {
+    "bin": {
+      "nanonext": "./dist/cli.js"
+    },
+    "exports": {
+      "./link": {
+        "types": "./dist/components/link.d.ts",
+        "default": "./src/components/link.tsx"
+      },
+      "./vite": "./dist/plugin.js"
+    }
+  },
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "prepack": "pnpm build",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
     "lint": "biome lint .",
