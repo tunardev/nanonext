@@ -1,0 +1,59 @@
+body {
+  margin: 0 auto;
+  max-width: 680px;
+  padding: 0 16px;
+  font:
+    16px / 1.6 system-ui,
+    sans-serif;
+  color: #1f2328;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+nav {
+  display: flex;
+  gap: 16px;
+}
+a {
+  color: inherit;
+}
+.brand {
+  font-weight: 700;
+  text-decoration: none;
+}
+.card {
+  padding: 20px 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+.card h2 a {
+  text-decoration: none;
+}
+.muted {
+  color: #6b7280;
+  font-size: 14px;
+}
+.comments {
+  list-style: none;
+  padding: 0;
+}
+.comments p {
+  margin: 4px 0 12px;
+}
+.comment-form {
+  display: grid;
+  gap: 8px;
+}
+.comment-form textarea {
+  min-height: 80px;
+}
+button {
+  padding: 6px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
