@@ -4,6 +4,9 @@
   "type": "module",
   "license": "MIT",
   "packageManager": "pnpm@12.23.0",
+  "exports": {
+    "./link": "./src/components/link.tsx"
+  },
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json",
