@@ -1,9 +1,25 @@
 {
   "name": "nanonext",
-  "version": "0.0.0",
-  "type": "module",
+  "version": "0.1.0",
+  "description": "The Next.js App Router, small enough to read.",
+  "keywords": [
+    "nextjs",
+    "app-router",
+    "react",
+    "server-components",
+    "rsc",
+    "vite"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tunardev/nanonext.git"
+  },
   "license": "MIT",
+  "type": "module",
   "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": ">=24.2"
+  },
   "bin": {
     "nanonext": "./src/cli.ts"
   },
